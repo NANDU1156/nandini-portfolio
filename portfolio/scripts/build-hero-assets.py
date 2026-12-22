@@ -7,7 +7,7 @@ import numpy as np
 
 SRC = next((a for a in sys.argv[1:] if not a.startswith("--")), "scripts/intro.mp4")
 CROP = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--crop=")), None)
-OUT, MAXLEN, FADE = "public", 10.0, 0.5
+OUT, MAXLEN, FADE = "assets", 10.0, 0.5
 SR = 48000
 
 def run(*a, **k): return subprocess.run(a, check=True, **k)

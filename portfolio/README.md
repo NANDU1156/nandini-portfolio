@@ -1,46 +1,60 @@
 # Bade Nandini — Portfolio
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Lenis. No GSAP, no three.js, no external scripts at runtime. Fonts are self-hosted.
+Pure HTML, CSS, and JavaScript. No frameworks, no build step, no external scripts at runtime. Fonts are self-hosted.
+
+## Structure
+
+```
+portfolio/
+├── index.html          # Markup & content for all sections
+├── styles.css          # Fonts, design tokens, layout, animations & responsive rules
+├── script.js           # Smooth scroll, reveals, nav, hero video, lanyard physics,
+│                       # skills filter/inspector, accordion, timeline & contact
+├── assets/
+│   ├── fonts/          # Self-hosted WOFF2 fonts (Inter Tight, Instrument Serif, JetBrains Mono)
+│   ├── hero/           # Looping hero video (hero.mp4, hero.webm)
+│   ├── logos/          # Devicon brand SVGs (MIT, see LICENSE-devicon.txt)
+│   ├── Bade_Nandini_Resume.pdf
+│   ├── favicon.svg
+│   ├── og.jpg
+│   └── portrait-bust.webp
+└── scripts/
+    ├── build-hero-assets.py
+    └── intro.mp4
+```
 
 ## Run
 
+Open `index.html` directly in a browser, or serve it locally:
+
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
+python -m http.server 8000
+# then open http://localhost:8000
 ```
-
-Set `NEXT_PUBLIC_SITE_URL` to your deployed URL so Open Graph images resolve.
-
-## Content
-
-Everything on the page comes from `src/lib/data.ts`, which was written from `Bade_Nandini_Resume.pdf`. Components only read from it. Edit that file to change text, and nothing else needs touching.
-Things deliberately left out because the résumé does not contain them: achievements/ranks, ID number, internships or jobs, project repository links, certificate links.
-The résumé lists "AI Tools" under both Artificial Intelligence and Tools; it appears once in the skills grid.
 
 ## Sections
 
-| # | Section | Component | Motion |
-|---|---|---|---|
-| – | Hero | `hero/Hero.tsx` | Looping intro video (multiply-blended), sound button, pauses off-screen |
-| 01 | About | `sections/About.tsx` | Lanyard ID card: damped pendulum, flip (hover / tap / Enter / Space) |
-| 02 | Skills | `sections/Skills.tsx` | Periodic-table grid, diagonal wave reveal, family filter, inspector |
-| 03 | Work | `sections/Work.tsx` | Expanding accordion; vertical accordion on mobile |
-| 04 | Certifications | `sections/Certifications.tsx` | Ink-flood rows |
-| 05 | Experience | `sections/Experience.tsx` | Scroll-drawn timeline (education + experience) |
-| 06 | Contact | `sections/Contact.tsx` | Hopping letters, copy-email chip, spinning badge |
+| # | Section | Motion & Interaction |
+|---|---|---|
+| – | Hero | Looping intro video (multiply-blended), sound button, pauses off-screen |
+| 01 | About | Lanyard ID card: damped pendulum, 3D flip (hover / tap / Enter / Space) |
+| 02 | Skills | Periodic-table grid, diagonal wave reveal, family filter, inspector |
+| 03 | Work | Expanding accordion; vertical accordion on mobile |
+| 04 | Certifications | Ink-flood rows |
+| 05 | Experience | Scroll-drawn timeline (education + experience) |
+| 06 | Contact | Hopping letters, copy-email chip, spinning badge |
 
 ## Rebuilding the hero video
 
-Requires `ffmpeg`, `ffprobe`, Python 3 and `numpy`.
+Requires `ffmpeg`, `ffprobe`, Python 3, and `numpy`.
 
 ```bash
 python3 scripts/build-hero-assets.py scripts/intro.mp4
 # or force a crop:  --crop=W:H:X:Y
 ```
 
-It detects the person and crops head to toe at 768×960, measures the backdrop and whitens it to pure white, builds a 0.5 s cross-faded loop (video via `xfade`, audio cross-faded in numpy so there is no click), and writes `public/hero/hero.mp4`, `public/hero/hero.webm`, `public/portrait-bust.webp` and `public/og.jpg`. Lip-sync is never retimed.
+Outputs `assets/hero/hero.mp4`, `assets/hero/hero.webm`, `assets/portrait-bust.webp`, and `assets/og.jpg`.
 
 ## Credits
 
-Brand logos in `public/logos/` are from [Devicon](https://github.com/devicons/devicon) (MIT, see `LICENSE-devicon.txt`). Logos remain trademarks of their owners. Fonts: Inter Tight, Instrument Serif and JetBrains Mono (SIL OFL 1.1).
+Brand logos in `assets/logos/` are from [Devicon](https://github.com/devicons/devicon) (MIT, see `LICENSE-devicon.txt`). Logos remain trademarks of their owners. Fonts: Inter Tight, Instrument Serif, and JetBrains Mono (SIL OFL 1.1).
