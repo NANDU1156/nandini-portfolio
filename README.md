@@ -5,7 +5,7 @@ Pure HTML, CSS, and JavaScript. No frameworks, no build step, no external script
 ## Structure
 
 ```
-portfolio/
+./
 ├── index.html          # Markup & content for all sections
 ├── styles.css          # Fonts, design tokens, layout, animations & responsive rules
 ├── script.js           # Smooth scroll, reveals, nav, hero video, lanyard physics,
